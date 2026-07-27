@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NexusCRM Logistics & Invoice Platform - Documentation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --primary-dark: #3730a3;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --bg-main: #f8fafc;
+      --border-color: #e2e8f0;
+      --radius: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text-main);
+      background-color: var(--bg-main);
+      line-height: 1.6;
+      font-size: 16px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 3rem 2rem;
+    }
+
+    header {
+      border-bottom: 2px solid var(--border-color);
+      padding-bottom: 2rem;
+      margin-bottom: 3rem;
+      position: relative;
+    }
+
+    .no-print-btn {
+      position: absolute;
+      right: 0;
+      top: 0;
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      font-weight: 600;
+      border-radius: var(--radius);
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: background 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .no-print-btn:hover {
+      background: var(--primary-dark);
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.025em;
+    }
+
+    .subtitle {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .meta-info {
+      display: flex;
+      gap: 1.5rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+    }
+
+    .meta-info a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .meta-info a:hover {
+      text-decoration: underline;
+    }
+
+    h2 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-top: 2.5rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 0.5rem;
+      color: #1e293b;
+    }
+
+    h3 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-top: 1.75rem;
+      margin-bottom: 0.75rem;
+      color: #334155;
+    }
+
+    p {
+      margin-bottom: 1.25rem;
+      color: var(--text-muted);
+      text-align: justify;
+    }
+
+    ul, ol {
+      margin-bottom: 1.5rem;
+      padding-left: 1.5rem;
+      color: var(--text-muted);
+    }
+
+    li {
+      margin-bottom: 0.5rem;
+    }
+
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.9em;
+      background: #f1f5f9;
+      padding: 0.2rem 0.4rem;
+      border-radius: 4px;
+      color: #0f172a;
+    }
+
+    pre {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.9em;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 1.5rem;
+      border-radius: var(--radius);
+      overflow-x: auto;
+      margin-bottom: 1.5rem;
+      border: 1px solid #1e293b;
+    }
+
+    pre code {
+      background: transparent;
+      padding: 0;
+      color: inherit;
+    }
+
+    .card {
+      background: white;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+    }
+
+    .card h4 {
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: var(--primary);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 1.5rem;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border-color);
+      padding: 0.75rem 1rem;
+      text-align: left;
+    }
+
+    th {
+      background: #f1f5f9;
+      font-weight: 600;
+      color: #1e293b;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.25rem 0.5rem;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .badge-primary { background: #e0e7ff; color: #4338ca; }
+    .badge-success { background: #d1fae5; color: #065f46; }
+
+    /* Print styling overrides */
+    @media print {
+      @page {
+        margin: 0;
+      }
+      body {
+        background-color: #fff;
+        color: #000;
+        font-size: 11pt;
+        padding: 1.5cm;
+      }
+
+      .container {
+        max-width: 100%;
+        padding: 0;
+        margin: 0;
+      }
+
+      .no-print-btn {
+        display: none;
+      }
+
+      h2 {
+        margin-top: 2rem;
+        padding-bottom: 0.25rem;
+      }
+
+      h1, h2, h3 {
+        page-break-after: avoid;
+        color: #000;
+      }
+
+      pre, blockquote, table, .card {
+        page-break-inside: avoid;
+      }
+
+      a {
+        text-decoration: none;
+        color: #000;
+      }
+
+      a::after {
+        content: " (" attr(href) ")";
+        font-size: 0.8em;
+        color: #444;
+      }
+
+      pre {
+        background: #f8fafc;
+        color: #000;
+        border: 1px solid #cbd5e1;
+        white-space: pre-wrap;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <button class="no-print-btn" onclick="window.print()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+        Save as PDF
+      </button>
+      <h1>Logistics &amp; Billing Platform</h1>
+      <p class="subtitle">Comprehensive System Documentation &amp; User Manual</p>
+      <div class="meta-info">
+        <span><strong>Author:</strong> Trijeet Jena</span>
+        <span><strong>Version:</strong> 2.1.0</span>
+        <span><strong>Repository:</strong> <a href="https://github.com/trijeet-jena/invoice" target="_blank">github.com/trijeet-jena/invoice</a></span>
+        <span><strong>Last Updated:</strong> July 2026</span>
+      </div>
+    </header>
+
+    <section id="overview">
+      <h2>1. System Overview</h2>
+      <p>
+        The Logistics &amp; Billing Platform is a robust, full-stack application designed specifically for logistics providers, freight forwarders, and shipping companies. The application simplifies the management of cargo quotation enquiries, maintains a structured client directory (Customer Master), generates high-fidelity transport invoices (Air, Ocean, and Road modes), and runs target email/SMS campaigns using Google Sheets.
+      </p>
+      <p>
+        By bridging lead pipeline collection directly with invoice generation, logistics operators can turn a rate request enquiry into a formatted PDF invoice in a single click.
+      </p>
+    </section>
+
+    <section id="architecture">
+      <h2>2. Architecture &amp; Technology Stack</h2>
+      <p>
+        The application is built using a split-server decoupled architecture:
+      </p>
+      <ul>
+        <li><strong>Frontend (Single Page Application):</strong> Built with React, Vite, and Lucide Icons. Designed using glassmorphism and modern dark/light UI paradigms with Vanilla CSS variables.</li>
+        <li><strong>Backend (REST API Server):</strong> Built with Node.js and Express. Handles contacts compilation, Google Sheets CSV processing, and SMTP mail dispatch protocols.</li>
+        <li><strong>Data Persistence:</strong> Employs structured browser <code>localStorage</code> for customer master files, active quotations, and invoices history.</li>
+      </ul>
+      <pre><code>[Browser UI (React SPA)] ──(Local Data)──> [Browser localStorage]
+         │
+  (API calls: OAuth/SMTP/Sheets)
+         ▼
+[Express API Gateway (Port 3001)] ───────> [Google / Gmail APIs]</code></pre>
+    </section>
+
+    <section id="modules">
+      <h2>3. Modules &amp; Core Workflows</h2>
+
+      <h3>3.1. Customer Master (Client Directory)</h3>
+      <p>
+        The Customer Master tab serves as the primary system directory for managing business contacts. Each client profile saves crucial fields needed for billing and quotes:
+      </p>
+      <ul>
+        <li><strong>Company Name:</strong> Registered legal name of the client.</li>
+        <li><strong>Billing Address:</strong> Multiline postal address printed on quotes and invoices.</li>
+        <li><strong>Point of Contact (POC):</strong> Name, direct email address, and phone number of the target agent.</li>
+      </ul>
+
+      <h3>3.2. Enquiry &amp; Lead Dashboard</h3>
+      <p>
+        Provides a command center for managing rate requests. Users can input origin, destination, cargo specs, and select specific transportation parameters:
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Freight Mode</th>
+            <th>Service Options</th>
+            <th>Tracking Document Code</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Ocean Freight</strong></td>
+            <td>FCL (Full Container Load) / LCL (Less Container Load)</td>
+            <td>B/L (Bill of Lading) Number</td>
+          </tr>
+          <tr>
+            <td><strong>Air Freight</strong></td>
+            <td>CARGO / EXPRESS</td>
+            <td>AWB (Air Waybill) Number</td>
+          </tr>
+          <tr>
+            <td><strong>Road Freight</strong></td>
+            <td>FTL (Full Truck Load) / LTL (Less Truck Load)</td>
+            <td>LR (Lorry Receipt) Number</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>3.3. One-Click Conversion Workflow</h3>
+      <p>
+        Once an enquiry is processed and pricing is ready, the user clicks the <strong>Convert to Invoice</strong> icon. The system automatically:
+      </p>
+      <ol>
+        <li>Constructs a structured billing address using customer name, POC name, and address.</li>
+        <li>Pre-populates the logistics invoice settings with the transport mode, routing parameters, and document codes.</li>
+        <li>Configures the line items to use appropriate rate multipliers (Containers for Ocean, Kilograms for Air, and Trips for Road).</li>
+      </ol>
+    </section>
+
+    <section id="pdf-spec">
+      <h2>4. Professional PDF Generation Specifications</h2>
+      <p>
+        The invoice printing subsystem uses <code>html2pdf.js</code> (incorporating <code>html2canvas</code> and <code>jsPDF</code>). To match the strict logistics format from the industry standards:
+      </p>
+      <div class="card">
+        <h4>Bordered Header Box</h4>
+        <p>Aligns Customer details, address, Quotation date parameters, and direct POC attention names in a bordered grid block layout.</p>
+      </div>
+      <div class="card">
+        <h4>Table &amp; Totals Sizing</h4>
+        <p>Forces a fixed <code>720px</code> canvas container width. Removes currency symbols inside the item rows to present clean numeric values. Computes the summary table dynamically based on base currencies.</p>
+      </div>
+    </section>
+
+    <section id="campaigns">
+      <h2>5. CRM Campaign Google Sheet Contact Loader</h2>
+      <p>
+        The Campaign Composer module integrates a Google Sheets parser. By setting a sheet to "Anyone with the link can view", the system compiles contact batches on demand.
+      </p>
+      <ul>
+        <li><strong>Auto-Header Mapping:</strong> Matches headers like <code>name</code>, <code>first name</code>, <code>email</code>, and <code>mail</code> automatically.</li>
+        <li><strong>SMTP Dispatch:</strong> Distributes customized emails via secure SMTP protocols using the App Password.</li>
+        <li><strong>Personalization Tags:</strong> Replaces <code>{{name}}</code> with the contact's name automatically, defaulting to "Customer".</li>
+      </ul>
+    </section>
+
+    <section id="troubleshooting">
+      <h2>6. Netlify Deploy &amp; Build Troubleshooting</h2>
+      <p>
+        During deployment, a common Vite resolution error occurs if you commit a built production <code>index.html</code> (from <code>/dist</code>) to the root of your GitHub repository instead of the original source version:
+      </p>
+      <pre><code>Error: Failed to resolve /assets/index-XXXXXX.js from /opt/build/repo/index.html</code></pre>
+      <p>
+        <strong>Solution:</strong> Ensure your root <code>index.html</code> always points to the React source main file (<code>/src/main.jsx</code>) rather than a compiled asset chunk:
+      </p>
+      <pre><code>&lt;script type="module" src="/src/main.jsx"&gt;&lt;/script&gt;</code></pre>
+    </section>
+
+    <section id="installation">
+      <h2>7. Installation &amp; Deployment Guide</h2>
+      <h3>Local Startup</h3>
+      <p>To run the application locally on your computer, execute the following commands in your terminal:</p>
+      <pre><code># Install node modules
+npm install
+
+# Start backend server (API Gateway)
+node server.js
+
+# Start frontend development server
+npm run dev</code></pre>
+      <p>Open <code>http://localhost:5173</code> in your browser to interact with the application.</p>
+
+      <h3>Netlify Deployment (Vite Frontend)</h3>
+      <p>The frontend single page application is deployed on Netlify at:</p>
+      <p style="margin-bottom: 1rem;"><strong>Live URL:</strong> <a href="https://agent-6a4fab365bf912609462bc08--invoice04.netlify.app/" target="_blank">https://agent-6a4fab365bf912609462bc08--invoice04.netlify.app/</a></p>
+      <p>Deploy the frontend SPA using these Netlify build settings:</p>
+      <ul>
+        <li><strong>Build Command:</strong> <code>npm run build</code></li>
+        <li><strong>Publish Directory:</strong> <code>dist</code></li>
+        <li><strong>Redirects Config:</strong> Create a <code>_redirects</code> file containing <code>/* /index.html 200</code> inside the <code>public</code> directory to support React Router refresh configurations.</li>
+      </ul>
+    </section>
+  </div>
+
+  <script>
+    // Automatically trigger print dialog if requested via hash
+    if (window.location.hash === '#print') {
+      window.onload = function() {
+        setTimeout(function() {
+          window.print();
+        }, 500);
+      }
+    }
+  </script>
+</body>
+</html>
