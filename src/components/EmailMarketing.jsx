@@ -1,12 +1,13 @@
-import { useState, useEffect } from 'react';
+﻿import { useState, useEffect } from 'react';
 import { Mail, Settings, Key, Send, CheckCircle2, AlertCircle, RefreshCw, Trash2, Power, Globe, HelpCircle, ArrowUp, ArrowDown, Plus, Layout, Smartphone, Monitor, ChevronDown, ChevronUp, Lock } from 'lucide-react';
+import API_BASE from '../config.js';
 
 const templatePresets = {
   promo: [
     { id: '1', type: 'text', text: "Exclusive Summer Offer\n\nGet 40% Off Everything This Week!\n\nOur highly anticipated summer sale is officially live! For the next 7 days, enjoy massive savings across our entire catalogue." }
   ],
   newsletter: [
-    { id: '1', type: 'text', text: "Product Updates & Community News\n\nWelcome to our June update! This month we have launched several powerful tools designed to simplify your workflow:\n\n• Secure Google OAuth2 Gmail Relay\n• Campaign Composer Studio with Live Simulator\n• Multi-Currency Invoicing & Logistics Consolidator\n\nRead our blog to get the full breakdown of how to use these new systems to scale your business." }
+    { id: '1', type: 'text', text: "Product Updates & Community News\n\nWelcome to our June update! This month we have launched several powerful tools designed to simplify your workflow:\n\nÃ¢â‚¬Â¢ Secure Google OAuth2 Gmail Relay\nÃ¢â‚¬Â¢ Campaign Composer Studio with Live Simulator\nÃ¢â‚¬Â¢ Multi-Currency Invoicing & Logistics Consolidator\n\nRead our blog to get the full breakdown of how to use these new systems to scale your business." }
   ],
   simple: [
     { id: '1', type: 'text', text: "Important Account Update\n\nHello,\n\nThis is a notification to confirm that your Gmail account has been securely authenticated with Nexus CRM.\n\nYou can now send high-converting visual emails directly using the Campaign Composer Studio. If you did not authorize this setup, please contact administrator immediately.\n\nBest regards,\nThe Nexus Team" }
@@ -181,7 +182,7 @@ export function EmailMarketing({ onSend }) {
 
   const checkConnectionStatus = async () => {
     try {
-      const res = await fetch('http://localhost:3001/api/auth/google/status');
+      const res = await fetch(`${API_BASE}/api/auth/google/status`);
       const data = await res.json();
       if (data.connected) {
         setIsConnected(true);
@@ -230,7 +231,7 @@ export function EmailMarketing({ onSend }) {
     setStatusMessage(null);
 
     try {
-      const res = await fetch('http://localhost:3001/api/auth/gmail-direct/connect', {
+      const res = await fetch(`${API_BASE}/api/auth/gmail-direct/connect', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email: directEmail, appPassword: directPassword })
@@ -265,7 +266,7 @@ export function EmailMarketing({ onSend }) {
     setStatusMessage(null);
 
     try {
-      const res = await fetch('http://localhost:3001/api/auth/google/url', {
+      const res = await fetch(`${API_BASE}/api/auth/google/url', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ clientId, clientSecret })
@@ -293,7 +294,7 @@ export function EmailMarketing({ onSend }) {
   const handleDisconnectGmail = async () => {
     if (!confirm('Are you sure you want to disconnect Gmail?')) return;
     try {
-      const res = await fetch('http://localhost:3001/api/auth/google/disconnect', { method: 'POST' });
+      const res = await fetch(`${API_BASE}/api/auth/google/disconnect', { method: 'POST' });
       const data = await res.json();
       if (data.success) {
         setIsConnected(false);
@@ -315,7 +316,7 @@ export function EmailMarketing({ onSend }) {
   const fetchHistory = async () => {
     setIsLoadingHistory(true);
     try {
-      const res = await fetch('http://localhost:3001/api/campaigns/history');
+      const res = await fetch(`${API_BASE}/api/campaigns/history`);
       const data = await res.json();
       if (res.ok && data.success) {
         setHistory(data.history);
@@ -330,7 +331,7 @@ export function EmailMarketing({ onSend }) {
   const handleClearHistory = async () => {
     if (!confirm('Are you sure you want to clear all campaign history?')) return;
     try {
-      const res = await fetch('http://localhost:3001/api/campaigns/history/clear', { method: 'POST' });
+      const res = await fetch(`${API_BASE}/api/campaigns/history/clear', { method: 'POST' });
       const data = await res.json();
       if (res.ok && data.success) {
         setHistory([]);
@@ -402,7 +403,7 @@ export function EmailMarketing({ onSend }) {
     setStatusMessage(null);
 
     try {
-      const res = await fetch('http://localhost:3001/api/sheets/load', {
+      const res = await fetch(`${API_BASE}/api/sheets/load', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ sheetUrl: trimmedInput })
@@ -439,8 +440,8 @@ export function EmailMarketing({ onSend }) {
 
     const emailHtml = compileEmailHtml(blocks, subject, preheader);
     const endpoint = connectionType === 'direct'
-      ? 'http://localhost:3001/api/send-email/gmail-direct'
-      : 'http://localhost:3001/api/send-email/gmail';
+      ? `${API_BASE}/api/send-email/gmail-direct'
+      : `${API_BASE}/api/send-email/gmail';
 
     try {
       const res = await fetch(endpoint, {
@@ -1331,7 +1332,7 @@ export function EmailMarketing({ onSend }) {
                       <li>Create an **OAuth Client ID** for a **Web Application**.</li>
                       <li>Set the **Authorized redirect URI** to:
                         <div style={{ display: 'inline-block', background: 'rgba(0,0,0,0.04)', padding: '2px 6px', fontFamily: 'monospace', borderRadius: '4px', fontSize: '0.8rem', marginLeft: '4px' }}>
-                          http://localhost:3001/api/auth/google/callback
+                          ${API_BASE}/api/auth/google/callback
                         </div>
                       </li>
                       <li>Copy client credentials, paste them below, and click Connect.</li>
@@ -1567,3 +1568,5 @@ export function EmailMarketing({ onSend }) {
     setClientSecret(value);
   }
 }
+
+

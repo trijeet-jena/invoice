@@ -1,12 +1,13 @@
 import { useState, useEffect } from 'react';
 import { MessageCircle, Settings, Key, Send, CheckCircle2, AlertCircle, RefreshCw, Trash2, Power, Globe, HelpCircle, ArrowUp, ArrowDown, Plus, Layout, Smartphone, ChevronDown, ChevronUp, Lock } from 'lucide-react';
+import API_BASE from '../config.js';
 
 const templatePresets = {
   promo: [
     { id: '1', type: 'text', text: "Exclusive Summer Offer!\n\nGet 40% Off Everything This Week!\n\nOur highly anticipated summer sale is officially live! For the next 7 days, enjoy massive savings across our entire catalogue." }
   ],
   newsletter: [
-    { id: '1', type: 'text', text: "Product Updates & Community News\n\nWelcome to our June update! This month we have launched several powerful tools designed to simplify your workflow:\n\n• Secure WhatsApp Cloud API Relay\n• Campaign Composer Studio with Chat Simulator\n• Multi-Currency Invoicing & Logistics Consolidator\n\nRead our blog to get the full breakdown of how to use these new systems to scale your business." }
+    { id: '1', type: 'text', text: "Product Updates & Community News\n\nWelcome to our June update! This month we have launched several powerful tools designed to simplify your workflow:\n\nâ€¢ Secure WhatsApp Cloud API Relay\nâ€¢ Campaign Composer Studio with Chat Simulator\nâ€¢ Multi-Currency Invoicing & Logistics Consolidator\n\nRead our blog to get the full breakdown of how to use these new systems to scale your business." }
   ],
   simple: [
     { id: '1', type: 'text', text: "Important Account Update\n\nHello,\n\nThis is a notification to confirm that your WhatsApp account has been securely authenticated with Nexus CRM.\n\nYou can now send direct messages using the Campaign Composer Studio. If you did not authorize this setup, please contact administrator immediately.\n\nBest regards,\nThe Nexus Team" }
@@ -77,7 +78,7 @@ export function WhatsAppMarketing({ onSend }) {
 
   const checkConnectionStatus = async () => {
     try {
-      const res = await fetch('http://localhost:3001/api/auth/whatsapp/status');
+      const res = await fetch(`${API_BASE}/api/auth/whatsapp/status`);
       const data = await res.json();
       if (data.connected) {
         setIsConnected(true);
@@ -108,7 +109,7 @@ export function WhatsAppMarketing({ onSend }) {
     setStatusMessage(null);
 
     try {
-      const res = await fetch('http://localhost:3001/api/auth/whatsapp/connect', {
+      const res = await fetch(`${API_BASE}/api/auth/whatsapp/connect`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ phone: twilioPhone, accountSid: twilioSid, authToken: twilioToken, provider: 'Twilio' })
@@ -143,7 +144,7 @@ export function WhatsAppMarketing({ onSend }) {
     setStatusMessage(null);
 
     try {
-      const res = await fetch('http://localhost:3001/api/auth/whatsapp/connect', {
+      const res = await fetch(`${API_BASE}/api/auth/whatsapp/connect`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ phone: metaPhone, accountSid: 'meta-api', authToken: metaToken, provider: 'Meta Cloud API' })
@@ -171,7 +172,7 @@ export function WhatsAppMarketing({ onSend }) {
   const handleDisconnectWhatsApp = async () => {
     if (!confirm('Are you sure you want to disconnect WhatsApp API?')) return;
     try {
-      const res = await fetch('http://localhost:3001/api/auth/whatsapp/disconnect', { method: 'POST' });
+      const res = await fetch(`${API_BASE}/api/auth/whatsapp/disconnect`, { method: 'POST' });
       const data = await res.json();
       if (data.success) {
         setIsConnected(false);
@@ -244,7 +245,7 @@ export function WhatsAppMarketing({ onSend }) {
     setStatusMessage(null);
 
     try {
-      const res = await fetch('http://localhost:3001/api/sheets/load', {
+      const res = await fetch(`${API_BASE}/api/sheets/load`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ sheetUrl: trimmedInput })
@@ -278,7 +279,7 @@ export function WhatsAppMarketing({ onSend }) {
     const messageText = compileWhatsAppText(blocks);
 
     try {
-      const res = await fetch('http://localhost:3001/api/send-whatsapp/direct', {
+      const res = await fetch(`${API_BASE}/api/send-whatsapp/direct`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -877,7 +878,7 @@ export function WhatsAppMarketing({ onSend }) {
                           color: '#667781',
                           marginTop: '4px'
                         }}>
-                          19:54 ✓✓
+                          19:54 âœ“âœ“
                         </div>
                       </div>
                     ) : (
@@ -1173,3 +1174,4 @@ export function WhatsAppMarketing({ onSend }) {
     </div>
   );
 }
+
