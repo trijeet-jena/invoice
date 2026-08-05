@@ -231,7 +231,7 @@ export function EmailMarketing({ onSend }) {
     setStatusMessage(null);
 
     try {
-      const res = await fetch(`${API_BASE}/api/auth/gmail-direct/connect', {
+      const res = await fetch(`${API_BASE}/api/auth/gmail-direct/connect`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email: directEmail, appPassword: directPassword })
@@ -266,7 +266,7 @@ export function EmailMarketing({ onSend }) {
     setStatusMessage(null);
 
     try {
-      const res = await fetch(`${API_BASE}/api/auth/google/url', {
+      const res = await fetch(`${API_BASE}/api/auth/google/url`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ clientId, clientSecret })
@@ -294,7 +294,7 @@ export function EmailMarketing({ onSend }) {
   const handleDisconnectGmail = async () => {
     if (!confirm('Are you sure you want to disconnect Gmail?')) return;
     try {
-      const res = await fetch(`${API_BASE}/api/auth/google/disconnect', { method: 'POST' });
+      const res = await fetch(`${API_BASE}/api/auth/google/disconnect`, { method: 'POST' });
       const data = await res.json();
       if (data.success) {
         setIsConnected(false);
@@ -331,7 +331,7 @@ export function EmailMarketing({ onSend }) {
   const handleClearHistory = async () => {
     if (!confirm('Are you sure you want to clear all campaign history?')) return;
     try {
-      const res = await fetch(`${API_BASE}/api/campaigns/history/clear', { method: 'POST' });
+      const res = await fetch(`${API_BASE}/api/campaigns/history/clear`, { method: 'POST' });
       const data = await res.json();
       if (res.ok && data.success) {
         setHistory([]);
@@ -403,7 +403,7 @@ export function EmailMarketing({ onSend }) {
     setStatusMessage(null);
 
     try {
-      const res = await fetch(`${API_BASE}/api/sheets/load', {
+      const res = await fetch(`${API_BASE}/api/sheets/load`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ sheetUrl: trimmedInput })
@@ -440,8 +440,8 @@ export function EmailMarketing({ onSend }) {
 
     const emailHtml = compileEmailHtml(blocks, subject, preheader);
     const endpoint = connectionType === 'direct'
-      ? `${API_BASE}/api/send-email/gmail-direct'
-      : `${API_BASE}/api/send-email/gmail';
+      ? `${API_BASE}/api/send-email/gmail-direct`
+      : `${API_BASE}/api/send-email/gmail`;
 
     try {
       const res = await fetch(endpoint, {
