@@ -27,7 +27,9 @@ function saveCampaignHistory(record) {
   history.unshift(record);
   fs.writeFileSync(CAMPAIGN_HISTORY_FILE, JSON.stringify(history, null, 2));
 }
-const REDIRECT_URI = 'http://localhost:3001/api/auth/google/callback';
+const PORT = process.env.PORT || 3001;
+const APP_URL = process.env.APP_URL || `http://localhost:${PORT}`;
+const REDIRECT_URI = process.env.REDIRECT_URI || `${APP_URL}/api/auth/google/callback`;
 
 const app = express();
 app.use(cors());
@@ -625,7 +627,14 @@ app.post('/api/send-email', async (req, res) => {
   }
 });
 
-const PORT = 3001;
+const buildDir = path.join(__dirname, 'dist');
+if (process.env.NODE_ENV === 'production' && fs.existsSync(buildDir)) {
+  app.use(express.static(buildDir));
+  app.get('*', (req, res) => {
+    res.sendFile(path.join(buildDir, 'index.html'));
+  });
+}
+
 app.listen(PORT, () => {
   console.log(`Express Backend running on port ${PORT}`);
 });

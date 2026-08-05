@@ -22,3 +22,10 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+gmail_config.json
+gmail_tokens.json
+gmail_direct_config.json
+whatsapp_config.json
+campaign_history.json
+dist
